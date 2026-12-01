@@ -8,6 +8,23 @@ const ore = {yieldKind: "ore", originalQuantity: 8000, remainingQuantity: 1000, 
 const rock = () => ({kind: "asteroid", itemID: 5020593311760, radius: 1000});
 const payload = (id, radius) => ["SetBallRadius", [id, radius]];
 
+test("only this exact entity's own presented radius can be repaired after a cache rebuild", () => {
+  const runtime = createRuntime({config});
+  const entity = rock();
+  const original = {...ore, yieldTypeID: 1230};
+  runtime.present(entity, original);
+  assert.equal(entity.radius, 500);
+  const rebuilt = {...original, originalRadius: entity.radius};
+  runtime.present(entity, rebuilt);
+  assert.equal(rebuilt.originalRadius, 1000);
+  assert.equal(entity.radius, 500);
+  const replacement = {...entity};
+  runtime.present(replacement, {...rebuilt, originalRadius: 500});
+  assert.equal(replacement.radius, 250, "a regenerated entity owns a fresh baseline even with the same itemID");
+  runtime.present(entity, {...rebuilt, yieldTypeID: 20, originalRadius: 500});
+  assert.equal(entity.radius, 250, "different ore is not a cache rebuild of the remembered resource");
+});
+
 test("native tick API receives one radius action with no legacy dependency or immediate send", () => {
   const calls = [], entity = rock();
   const runtime = createRuntime({config, buildRadiusPayload: payload,

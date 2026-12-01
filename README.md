@@ -4,20 +4,21 @@ Ore asteroids shrink as you mine them, shedding dust that scales with the rock.
 Choose how they finish: dust and crumble, EVE's original burning effect,
 burning with dust, or a quiet final shrink.
 
-**Version 0.2.5 · EveJS Native · EveJS Launcher 1.0.69 or newer**
+**Version 0.2.6 · EveJS Native · EveJS Launcher 1.0.69 or newer**
 
-Adds the reviewed **261125.3 and 261126.2** compatibility declarations so the
-Launcher recognizes these versions. The mining hooks, client companion and visual
-effects are unchanged from 0.2.4. Earlier supported versions remain declared.
+Adds reviewed **261130.2** compatibility and accepts its exact native login
+builder. It also prevents a native mining-cache rebuild from shrinking a
+surviving mission rock twice. Client effects and preferences are unchanged
+from 0.2.5. Earlier supported versions remain declared.
 See [VERIFICATION.md](VERIFICATION.md) for the source/fixture checks and the
 remaining live-client limits.
 
-Release notes: [0.2.5](https://github.com/V0nCleef/EveJS-Asteroid-Erosion/releases/tag/v0.2.5).
+This is a local qualification candidate. No public release is implied.
 
 ## Install
 
 1. Close EVE clients and stop the Game server.
-2. In EveJS Launcher **Mods → Add ZIP**, select `AsteroidErosion-0.2.5.zip`.
+2. In EveJS Launcher **Mods → Add ZIP**, select `AsteroidErosion-0.2.6.zip`.
 3. Enable **Asteroid Erosion**, start the Game server, fully reopen the clients,
    and log in.
 4. Open the in-game **MODS → Asteroid Erosion** menu.
@@ -81,8 +82,8 @@ depletion; an animation already in progress keeps its captured settings.
   At 12.5% ore remaining, the radius is half its original value. Waste counts.
 - Nearby ready observers receive native radius updates. NPC and drone mining
   use the same authoritative state. Native persistence supplies the saved size
-  to newly loaded rocks. On 261115.2, ordinary restarts retain accepted belt
-  generations and partial/depleted stock; explicit native downtime resets follow
+  to newly loaded rocks. Ordinary restarts retain native persisted stock;
+  explicit native downtime resets follow
   EveJS's own policy. Erosion does not reset or replenish ore.
 - Physical radius and mining range follow the current radius. A ship may need
   to move closer as the surface recedes. Smoothing only affects presentation.
@@ -123,10 +124,11 @@ absent from the personal menu. Native ore persistence is unchanged.
 ## Compatibility and removal
 
 Declares **EveJS 0.12.9, 261018.1, 261028.1, 261108.1, 261115.2, 261125.3
-and 261126.2 Native**. EVE client 3724492 (24.02) has an exact offline ABI
-review and controlled replay against client 3396210. New-stack retail rendering,
-full-process mining persistence and Linux/Wine/Proton remain unverified in this
-release; Docker is not declared. This release does not extend OS/backend support.
+261126.2 and 261130.2 Native**. EVE client 3724492 (24.02) has an exact offline
+ABI review and controlled replay against client 3396210. Windows Native headless
+261130.2 qualification includes laser/drone mining and partial/depleted stock
+through full server restarts. Retail rendering and Linux/Wine/Proton remain
+unverified; Docker is not declared. This version does not extend OS/backend support.
 The loader validates its owned mining hooks and the login builder, composes
 incoming source in memory, and refuses unsupported hooks. Login delivery
 composes with AutoMining and NPC Market Buyers. Core files and client archives
