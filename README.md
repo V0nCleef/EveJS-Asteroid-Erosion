@@ -13,7 +13,7 @@ from 0.2.5. Earlier supported versions remain declared.
 See [VERIFICATION.md](VERIFICATION.md) for the source/fixture checks and the
 remaining live-client limits.
 
-This is a local qualification candidate. No public release is implied.
+[Download Asteroid Erosion 0.2.6 from GitHub Releases](https://github.com/V0nCleef/EveJS-Asteroid-Erosion/releases/tag/v0.2.6).
 
 ## Install
 
@@ -155,7 +155,7 @@ The per-profile cache contains `asteroid-erosion.log`, including with
 describe setup and native validity. A setup marker alone does not prove visible
 rendering. See [VERIFICATION.md](VERIFICATION.md) for tested coverage and limits.
 
-## Gameplay demo
+## Archived gameplay demo (0.1.6)
 
 [![Asteroid Erosion 0.1.6 gameplay preview](https://raw.githubusercontent.com/V0nCleef/EveJS-Asteroid-Erosion/v0.1.6/docs/demo-preview.gif)](https://github.com/V0nCleef/EveJS-Asteroid-Erosion/releases/download/v0.1.6/AsteroidErosion-0.1.6-demo.mp4)
 
