@@ -4,21 +4,21 @@ Ore asteroids shrink as you mine them, shedding dust that scales with the rock.
 Choose how they finish: dust and crumble, EVE's original burning effect,
 burning with dust, or a quiet final shrink.
 
-**Version 0.2.6 · EveJS Native · EveJS Launcher 1.0.69 or newer**
+**Version 0.2.7 · EveJS Native · EveJS Launcher 1.0.69 or newer**
 
-Adds reviewed **261130.2** compatibility and accepts its exact native login
-builder. It also prevents a native mining-cache rebuild from shrinking a
-surviving mission rock twice. Client effects and preferences are unchanged
-from 0.2.5. Earlier supported versions remain declared.
+Adds the reviewed **261223.2** compatibility declaration after offline checks
+against its exact source. Runtime, configuration and client files are unchanged
+from 0.2.6. Earlier supported versions remain declared.
 See [VERIFICATION.md](VERIFICATION.md) for the source/fixture checks and the
 remaining live-client limits.
 
-[Download Asteroid Erosion 0.2.6 from GitHub Releases](https://github.com/V0nCleef/EveJS-Asteroid-Erosion/releases/tag/v0.2.6).
+[Download 0.2.7](https://github.com/V0nCleef/EveJS-Asteroid-Erosion/releases/tag/v0.2.7)
+[Published 0.2.6](https://github.com/V0nCleef/EveJS-Asteroid-Erosion/releases/tag/v0.2.6) remains available.
 
 ## Install
 
 1. Close EVE clients and stop the Game server.
-2. In EveJS Launcher **Mods → Add ZIP**, select `AsteroidErosion-0.2.6.zip`.
+2. In EveJS Launcher **Mods → Add ZIP**, select `AsteroidErosion-0.2.7.zip`.
 3. Enable **Asteroid Erosion**, start the Game server, fully reopen the clients,
    and log in.
 4. Open the in-game **MODS → Asteroid Erosion** menu.
@@ -124,11 +124,13 @@ absent from the personal menu. Native ore persistence is unchanged.
 ## Compatibility and removal
 
 Declares **EveJS 0.12.9, 261018.1, 261028.1, 261108.1, 261115.2, 261125.3
-261126.2 and 261130.2 Native**. EVE client 3724492 (24.02) has an exact offline
+261126.2, 261130.2 and 261223.2 Native**. EVE client 3724492 (24.02) has an exact offline
 ABI review and controlled replay against client 3396210. Windows Native headless
 261130.2 qualification includes laser/drone mining and partial/depleted stock
 through full server restarts. Retail rendering and Linux/Wine/Proton remain
-unverified; Docker is not declared. This version does not extend OS/backend support.
+unverified; Docker is not declared. The 261223.2 pass is offline source/fixture
+coverage, with no server startup, world migration or real client. This version
+does not extend OS/backend support.
 The loader validates its owned mining hooks and the login builder, composes
 incoming source in memory, and refuses unsupported hooks. Login delivery
 composes with AutoMining and NPC Market Buyers. Core files and client archives
